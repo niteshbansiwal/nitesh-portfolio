@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - Nitesh Bansiwal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #fafaf9;
+            --bg-secondary: #f5f5f4;
+            --text-primary: #1c1917;
+            --text-secondary: #57534e;
+            --accent: #292524;
+            --border: #e7e5e4;
+            --spacing: clamp(1rem, 3vw, 2rem);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: var(--spacing) calc(var(--spacing) * 2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(250, 250, 249, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: calc(var(--spacing) * 6) var(--spacing);
+            padding-top: calc(var(--spacing) * 8);
+        }
+
+        .page-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 300;
+            margin-bottom: 1rem;
+            letter-spacing: -0.01em;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 4rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .contact-info a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .contact-info a:hover {
+            color: var(--accent);
+        }
+
+        .section {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 400;
+            margin-bottom: 2rem;
+            letter-spacing: -0.01em;
+        }
+
+        .experience-item {
+            margin-bottom: 3rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .experience-item:last-child {
+            border-bottom: none;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .job-title {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: var(--accent);
+        }
+
+        .job-date {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.02em;
+        }
+
+        .company-name {
+            font-size: 1.1rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+        }
+
+        .company-description {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .responsibilities {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .responsibilities li {
+            padding-left: 1.5rem;
+            margin-bottom: 0.8rem;
+            position: relative;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .responsibilities li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        .education-item {
+            display: grid;
+            grid-template-columns: 2fr 2fr 1fr 1fr;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .education-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.3rem;
+        }
+
+        .education-value {
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category h3 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .skill-category ul {
+            list-style: none;
+        }
+
+        .skill-category li {
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .skill-category li:last-child {
+            border-bottom: none;
+        }
+
+        .achievements {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .achievements h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+        }
+
+        .achievements ul {
+            list-style: none;
+        }
+
+        .achievements li {
+            padding: 0.8rem 0;
+            color: var(--text-secondary);
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .achievements li::before {
+            content: "★";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        .download-btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--accent);
+            color: var(--bg-primary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            letter-spacing: 0.05em;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            border: 1px solid var(--accent);
+        }
+
+        .download-btn:hover {
+            background: transparent;
+            color: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .education-item {
+                grid-template-columns: 1fr;
+            }
+
+            .job-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">Nitesh Bansiwal</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="index.html#blog">Writing</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-title">Nitesh Bansiwal</h1>
+        <p class="subtitle">Problem solver and strategist, turning data into actionable insights</p>
+
+        <div class="contact-info">
+            <a href="/cdn-cgi/l/email-protection#ee80879a8b9d868c8687998f8a87ded7ae89838f8782c08d8183"><span class="__cf_email__" data-cfemail="016f687564726963696876606568313841666c60686d2f626e6c">[email&#160;protected]</span></a>
+            <a href="tel:+919166689126">+91 9166689126</a>
+            <a href="https://www.linkedin.com/in/nitesh-bansiwal/" target="_blank">LinkedIn</a>
+        </div>
+
+        <!-- Professional Summary -->
+        <section class="section">
+            <h2 class="section-title">Professional Summary</h2>
+            <p style="color: var(--text-secondary); line-height: 1.8; font-size: 1.05rem;">
+                Experienced Senior Business Analyst with 7+ years of expertise in finance, banking, and CPaaS industries. Proven track record of delivering data-driven solutions that have saved companies over $600k+ annually through automation, fraud detection, and process optimization. Skilled in building ETL pipelines, developing interactive dashboards, and leveraging machine learning for predictive analytics. Strong background in SQL, Python, and BI tools (Tableau, Power BI, Quicksight) with IIT Mandi engineering foundation.
+            </p>
+        </section>
+
+        <!-- Work Experience -->
+        <section class="section">
+            <h2 class="section-title">Work Experience</h2>
+
+            <div class="experience-item">
+                <div class="job-header">
+                    <h3 class="job-title">Senior Analyst</h3>
+                    <span class="job-date">Mar 2025 – Present</span>
+                </div>
+                <p class="company-name">American Express, Gurgaon</p>
+                <p class="company-description">Amex delivers premium charge cards, payment networks and travel/financial services worldwide</p>
+                <ul class="responsibilities">
+                    <li>Built ETL automation replacing manual workflows, optimizing account distribution to sales colleagues</li>
+                    <li>Redesigned territories and set data-driven targets for sales colleagues based on historical client charge volumes via regression analysis</li>
+                    <li>Collaborated with cross-functional teams to implement scalable data solutions supporting strategic business decisions</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="job-header">
+                    <h3 class="job-title">Senior Business Analyst</h3>
+                    <span class="job-date">Jul 2021 – Dec 2024</span>
+                </div>
+                <p class="company-name">Plivo, Bengaluru</p>
+                <p class="company-description">Cloud-based platform providing voice, SMS, and video communication APIs for businesses</p>
+                <ul class="responsibilities">
+                    <li>Saved $400k–$450k annually by leading development and launch of SMS fraud detection tool (Artificial SMS Pumping) to identify, block, and alert customers of fraudulent traffic</li>
+                    <li>Saved $200k–$250k annually by automating rate-sheet ingestion process, eliminating missed updates and saving 15–20 hours of operations bandwidth</li>
+                    <li>Managed all tax-related queries including state and local taxes for CPaaS industry, filing state and federal taxes in the US, and maintaining overall margin reports</li>
+                    <li>Built and deployed interactive dashboards (Quicksight, Power BI, Tableau) integrating Python, SQL, and Google Sheets, delivering real-time insights for cross-functional teams</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="job-header">
+                    <h3 class="job-title">Decision Analytics Associate</h3>
+                    <span class="job-date">May 2019 – Jul 2021</span>
+                </div>
+                <p class="company-name">ZS Associates, Pune</p>
+                <p class="company-description">Global management consulting firm specializing in sales and marketing strategy</p>
+                <ul class="responsibilities">
+                    <li>Reduced 70-80 hours of manual work monthly to just a couple of hours by coordinating with two tech teams to create robust automated business solution</li>
+                    <li>Interconnected different data vendors producing single source of truth for business operations</li>
+                    <li>Improved accuracy to 2-5% deviation in customer Gross to Net sales forecasts using directional trends and multivariate regression with feature scaling</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="job-header">
+                    <h3 class="job-title">Market Analyst</h3>
+                    <span class="job-date">Jul 2018 – May 2019</span>
+                </div>
+                <p class="company-name">Futures First, Gurgaon</p>
+                <p class="company-description">Leading derivatives trading and advisory firm</p>
+                <ul class="responsibilities">
+                    <li>Leveraged quantitative analysis of market data (price movements, volumes, technical indicators) to identify trading opportunities</li>
+                    <li>Developed profitable trading strategies through data-driven insights</li>
+                    <li>Continuously monitored and evaluated trade performance, achieving average daily profit range of $200-$500</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Education -->
+        <section class="section">
+            <h2 class="section-title">Education</h2>
+            <div class="education-item">
+                <div>
+                    <div class="education-label">Degree</div>
+                    <div class="education-value">B.Tech [Electrical Engineering]</div>
+                </div>
+                <div>
+                    <div class="education-label">Institution</div>
+                    <div class="education-value">IIT Mandi</div>
+                </div>
+                <div>
+                    <div class="education-label">Year</div>
+                    <div class="education-value">2018</div>
+                </div>
+                <div>
+                    <div class="education-label">CGPA</div>
+                    <div class="education-value">7.6</div>
+                </div>
+            </div>
+            <div class="education-item">
+                <div>
+                    <div class="education-label">Degree</div>
+                    <div class="education-value">CBSE - XII</div>
+                </div>
+                <div>
+                    <div class="education-label">Institution</div>
+                    <div class="education-value">UCSKM, Bhiwadi</div>
+                </div>
+                <div>
+                    <div class="education-label">Year</div>
+                    <div class="education-value">2013</div>
+                </div>
+                <div>
+                    <div class="education-label">Score</div>
+                    <div class="education-value">91%</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section class="section">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Data Analytics & BI</h3>
+                    <ul>
+                        <li>Tableau</li>
+                        <li>Power BI</li>
+                        <li>Amazon Quicksight</li>
+                        <li>Google Analytics</li>
+                        <li>DataIku</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>Programming & Database</h3>
+                    <ul>
+                        <li>Advanced SQL</li>
+                        <li>Python (Pandas, NumPy, GUI Apps)</li>
+                        <li>R Programming</li>
+                        <li>Advanced Excel & VBA</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>Machine Learning & AI</h3>
+                    <ul>
+                        <li>Regression Analysis</li>
+                        <li>Predictive Modeling</li>
+                        <li>Fraud Detection Systems</li>
+                        <li>Feature Engineering</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements -->
+        <div class="achievements">
+            <h3>Leadership & Achievements</h3>
+            <ul>
+                <li>Cultural Secretary, IIT Mandi (2016-17) – Responsible for all cultural events and activities</li>
+                <li>Represented IIT Mandi in Nukkad Natak at WAVES, BITS Goa (2015)</li>
+                <li>Delivered $650k+ in annual cost savings through automation and fraud detection initiatives</li>
+                <li>Successfully managed multi-million dollar tax compliance operations for 

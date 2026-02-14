@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building Scalable ETL Pipelines - Nitesh Bansiwal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #fafaf9;
+            --bg-secondary: #f5f5f4;
+            --text-primary: #1c1917;
+            --text-secondary: #57534e;
+            --accent: #292524;
+            --border: #e7e5e4;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(250, 250, 249, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+
+        article {
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 8rem 2rem 6rem;
+        }
+
+        .article-meta {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .article-category {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: var(--bg-secondary);
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 2rem;
+            color: var(--accent);
+        }
+
+        .article-date {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 300;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .article-intro {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 400;
+            margin: 3rem 0 1.5rem;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin: 2rem 0 1rem;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+
+        .highlight-box {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-left: 3px solid var(--accent);
+        }
+
+        .code-block {
+            background: #1c1917;
+            color: #d4d4d8;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        ul {
+            margin: 1.5rem 0;
+            padding-left: 2rem;
+        }
+
+        li {
+            margin-bottom: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 400;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 4rem;
+            padding: 1rem 2rem;
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: var(--accent);
+            color: var(--bg-primary);
+            border-color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">Nitesh Bansiwal</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="index.html#blog">Writing</a></li>
+        </ul>
+    </nav>
+
+    <article>
+        <div class="article-meta">
+            <div class="article-category">DATA ENGINEERING</div>
+            <div class="article-date">January 2026</div>
+        </div>
+
+        <h1>Building Scalable ETL Pipelines: Lessons from the Trenches</h1>
+
+        <p class="article-intro">
+            Over three years at Plivo and most recently at American Express, I've built and optimized ETL pipelines that process millions of transactions daily. Here's what I've learned about creating data infrastructure that actually works in production.
+        </p>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">70-80hrs</div>
+                <div class="stat-label">Manual work eliminated monthly</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">$200k+</div>
+                <div class="stat-label">Annual savings from automation</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">15-20hrs</div>
+                <div class="stat-label">Operations bandwidth freed weekly</div>
+            </div>
+        </div>
+
+        <h2>The Problem with Manual Data Workflows</h2>
+
+        <p>
+            When I joined Plivo, the rate-sheet ingestion process was entirely manual. Team members would receive rate updates via email from multiple providers, manually enter them into spreadsheets, and hope nothing was missed. The process consumed 15-20 hours weekly and errors were common, leading to margin miscalculations and missed revenue opportunities.
+        </p>
+
+        <p>
+            At ZS Associates, I witnessed similar challenges. Different data vendors provided information in various formats, and analysts spent 70-80 hours monthly just reconciling and standardizing data before any actual analysis could begin. This is the reality in most organizations—data teams spend more time on plumbing than on insights.
+        </p>
+
+        <h2>The Three Pillars of Effective ETL</h2>
+
+        <h3>1. Extraction: Building Reliable Data Sources</h3>
+
+        <p>
+            The foundation of any ETL pipeline is reliable data extraction. This means more than just connecting to a database—it requires understanding data freshness requirements, handling connection failures gracefully, and implementing incremental loading strategies.
+        </p>
+
+        <p>
+            At Plivo, we built connectors for multiple CPaaS providers, each with different API structures and rate limits. The key was creating a standardized extraction layer that could handle these variations while providing consistent output.
+        </p>
+
+        <div class="highlight-box">
+            <p><strong>Pro Tip:</strong> Always implement idempotent extraction logic. Your pipeline should be able to re-run safely without creating duplicate data or inconsistent state.</p>
+        </div>
+
+        <h3>2. Transformation: Where the Magic Happens</h3>
+
+        <p>
+            Transformation is where raw data becomes business intelligence. But it's also where complexity can spiral out of control if not managed properly. Here are principles I follow:
+        </p>
+
+        <ul>
+            <li><strong>Modular transformations:</strong> Break complex logic into discrete, testable steps rather than one monolithic transformation</li>
+            <li><strong>Data quality checks at each stage:</strong> Validate assumptions about data format, completeness, and business rules</li>
+            <li><strong>Clear documentation:</strong> Every transformation should have comments explaining not just what it does, but why</li>
+            <li><strong>Version control:</strong> Track changes to transformation logic alongside code</li>
+        </ul>
+
+        <p>
+            When automating rate-sheet ingestion at Plivo, we implemented a multi-stage transformation pipeline. First, we normalized data from different providers into a common schema. Then, we applied business rules to calculate margins and identify anomalies. Finally, we enriched the data with historical context before loading it into our analytics database.
+        </p>
+
+        <h3>3. Loading: Performance and Reliability</h3>
+
+        <p>
+            Loading data efficiently requires understanding your target system's characteristics. Bulk inserts are faster than individual records, but they're all-or-nothing. Upserts provide flexibility but can be slower. The right choice depends on your use case.
+        </p>
+
+        <p>
+            At American Express, when optimizing account distribution to sales colleagues, we needed real-time updates. We implemented a hybrid approach: bulk loads for historical data during off-peak hours, and incremental upserts for new assignments during business hours.
+        </p>
+
+        <h2>Automation: The 80/20 Rule</h2>
+
+        <p>
+            Not everything needs to be automated immediately. I follow the 80/20 rule: automate the 20% of workflows that consume 80% of the time. Start with high-frequency, high-volume processes that are well-understood and stable.
+        </p>
+
+        <p>
+            At ZS Associates, we didn't automate every data source integration. We focused on the three vendors that provided 90% of our data, and the automation paid for itself within weeks. The remaining vendors, which we accessed quarterly, stayed manual because the ROI wasn't there.
+        </p>
+
+        <div class="highlight-box">
+            <p><strong>Real-World Impact:</strong> By coordinating with two different tech teams at ZS Associates, we created an automated solution that interconnected data vendors and produced one source of truth. This reduced 70-80 hours of monthly manual work to just a couple of hours while improving data accuracy.</p>
+        </div>
+
+        <h2>Error Handling and Monitoring</h2>
+
+        <p>
+            A production ETL pipeline will fail. Network issues, API changes, data quality problems—these are inevitable. What separates good pipelines from great ones is how they handle failure.
+        </p>
+
+        <h3>Implement Comprehensive Logging</h3>
+
+        <p>
+            Every stage of your pipeline should log its activities. At Plivo, our rate-sheet pipeline logged the number of records processed, any validation failures, and performance metrics for each run. This made debugging issues straightforward and allowed us to identify patterns in data quality problems.
+        </p>
+
+        <h3>Build in Alerting</h3>
+
+        <p>
+            Don't wait for users to report problems. Implement proactive monitoring that alerts you when pipelines fail, data volumes are abnormal, or processing times exceed thresholds. We used a combination of system monitoring tools and custom Slack notifications to stay informed.
+        </p>
+
+        <h3>Create Fallback Mechanisms</h3>
+
+        <p>
+            When possible, build fallback options. If real-time data isn't available, can you use cached data? If a primary source fails, do you have a secondary source? These decisions depend on your business requirements, but considering them upfront prevents 3 AM emergency calls.
+        </p>
+
+        <h2>The Human Element: Collaboration is Key</h2>
+
+        <p>
+            Building ETL pipelines isn't just a technical challenge—it's an organizational one. At ZS Associates, the success of our automation project depended on coordinating between two separate tech teams, each with their own priorities and timelines.
+        </p>
+
+        <p>
+            The lessons I learned:
+        </p>
+
+        <ul>
+            <li>Involve stakeholders early and often—they know edge cases you don't</li>
+            <li>Document not just the technical architecture but also the business logic</li>
+            <li>Build in validation checkpoints where business users can verify results</li>
+            <li>Create runbooks for operations teams who will maintain the pipeline</li>
+        </ul>
+
+        <h2>Measuring Success</h2>
+
+        <p>
+            How do you know if your ETL pipeline is successful? I track three categories of metrics:
+        </p>
+
+        <h3>Operational Metrics</h3>
+        <ul>
+            <li>Pipeline execution time</li>
+            <li>Failure rate and mean time to recovery</li>
+            <li>Data freshness and completeness</li>
+        </ul>
+
+        <h3>Business Impact</h3>
+        <ul>
+            <li>Time saved from manual processes</li>
+            <li>Cost savings from automation</li>
+            <li>Revenue protected through better data quality</li>
+        </ul>
+
+        <h3>Quality Indicators</h3>
+        <ul>
+            <li>Data accuracy compared to source systems</li>
+            <li>Number of data quality issues reported</li>
+            <li>User satisfaction with data availability</li>
+        </ul>
+
+        <p>
+            At Plivo, the rate-sheet automation saved $200-250k annually, but equally important was the elimination of margin calculation errors that had previously cost us revenue. At ZS Associates, improving forecast accuracy to within 2-5% deviation directly impacted client satisfaction and retention.
+        </p>
+
+        <h2>Looking Forward</h2>
+
+        <p>
+            The ETL landscape is evolving rapidly. Modern data stack tools are making it easier to build pipelines with less code. Cloud-native solutions provide scalability that was difficult before. And as I discussed in my article on Generative AI, intelligent systems are starting to automate even the transformation logic itself.
+        </p>
+
+        <p>
+            But the fundamentals remain: understand your data sources, design for failure, measure what matters, and never underestimate the importance of clear documentation and stakeholder communication.
+        </p>
+
+        <div class="highlight-box">
+            <p><strong>Key Takeaway:</strong> Great ETL pipelines aren't built overnight. They evolve through iteration, learning from failures, and continuous optimization. Start with the highest-impact use case, build it well, prove the value, and then scale.</p>
+        </div>
+
+        <a href="index.html#blog" class="back-link">← Back to Writing</a>
+    </article>
+</body>
+</html>

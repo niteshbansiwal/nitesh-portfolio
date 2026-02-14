@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Rise of Generative AI in Business Analytics - Nitesh Bansiwal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #fafaf9;
+            --bg-secondary: #f5f5f4;
+            --text-primary: #1c1917;
+            --text-secondary: #57534e;
+            --accent: #292524;
+            --border: #e7e5e4;
+            --spacing: clamp(1rem, 3vw, 2rem);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: var(--spacing) calc(var(--spacing) * 2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(250, 250, 249, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        article {
+            max-width: 750px;
+            margin: 0 auto;
+            padding: calc(var(--spacing) * 8) var(--spacing) calc(var(--spacing) * 6);
+        }
+
+        .article-meta {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .article-date {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .article-category {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: var(--bg-secondary);
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 2rem;
+            color: var(--accent);
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 300;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .article-intro {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 400;
+            margin: 3rem 0 1.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin: 2rem 0 1rem;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+
+        .highlight-box {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-left: 3px solid var(--accent);
+        }
+
+        .highlight-box p {
+            margin-bottom: 0;
+        }
+
+        ul {
+            margin: 1.5rem 0;
+            padding-left: 2rem;
+        }
+
+        li {
+            margin-bottom: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 4rem;
+            padding: 1rem 2rem;
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: var(--accent);
+            color: var(--bg-primary);
+            border-color: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">Nitesh Bansiwal</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="index.html#blog">Writing</a></li>
+        </ul>
+    </nav>
+
+    <article>
+        <div class="article-meta">
+            <div class="article-category">ARTIFICIAL INTELLIGENCE</div>
+            <div class="article-date">February 2026</div>
+        </div>
+
+        <h1>The Rise of Generative AI in Business Analytics: From Experimentation to Execution</h1>
+
+        <p class="article-intro">
+            As we move through 2026, the conversation around Generative AI has fundamentally shifted. What began as experimental pilots and proof-of-concepts has evolved into production-grade systems that are transforming how businesses analyze data and make decisions.
+        </p>
+
+        <p>
+            Having worked across finance, banking, and CPaaS industries for over seven years, I've witnessed firsthand how AI is reshaping the analytics landscape. The key difference today isn't just the technology—it's how organizations are deploying it.
+        </p>
+
+        <h2>The Shift to Agentic AI in Analytics</h2>
+
+        <p>
+            One of the most significant developments in 2026 is the rise of agentic AI systems. Unlike traditional AI that simply responds to queries, agentic systems can autonomously orchestrate entire workflows. In my recent work at American Express, we've seen how these systems can handle complex data pipelines, from extraction to insight generation, with minimal human intervention.
+        </p>
+
+        <p>
+            According to recent industry surveys, organizations with more than 40% of their AI projects in production are expected to double in the next six months. This isn't about experimentation anymore—it's about deployment at scale.
+        </p>
+
+        <div class="highlight-box">
+            <p><strong>Key Insight:</strong> The most effective AI implementations don't replace existing analytical foundations but augment and extend well-structured data pipelines with generative capabilities.</p>
+        </div>
+
+        <h2>Practical Applications in Business Intelligence</h2>
+
+        <p>
+            In my experience building fraud detection systems at Plivo, which saved the company over $400k annually, I learned that the real value of AI lies in its application to specific business problems. Here's where Gen AI is making the biggest impact in analytics today:
+        </p>
+
+        <h3>1. Automated Insight Generation</h3>
+        <p>
+            Gen AI can now analyze complex datasets and generate natural language insights that non-technical stakeholders can understand immediately. This bridges the gap between data scientists and business leaders, enabling faster decision-making.
+        </p>
+
+        <h3>2. Predictive Scenario Planning</h3>
+        <p>
+            Rather than just forecasting single outcomes, modern AI systems can generate multiple scenario narratives based on different variables. When I worked on sales forecasting at ZS Associates, we used multivariate regression to improve accuracy to within 2-5% deviation. Today's Gen AI systems can do this and also explain the "why" behind each scenario in plain language.
+        </p>
+
+        <h3>3. Data Quality and Cleansing</h3>
+        <p>
+            One of the most time-consuming aspects of analytics is data preparation. Gen AI is proving remarkably effective at identifying data quality issues, suggesting corrections, and even automating the cleansing process—tasks that previously consumed 70-80% of an analyst's time.
+        </p>
+
+        <h2>The Enterprise Memory Challenge</h2>
+
+        <p>
+            A critical limitation I've observed is that AI systems often lack continuity. They can reason and generate solutions, but they frequently "forget." This is where the concept of enterprise memory becomes crucial.
+        </p>
+
+        <p>
+            Industry research shows that 70% of AI failures occur not because of model quality, but due to missing context and process issues. Organizations are now building memory layers that connect documents, decisions, past interactions, and domain knowledge into a single, searchable foundation.
+        </p>
+
+        <div class="highlight-box">
+            <p><strong>Real-World Example:</strong> In the CPaaS industry, we built systems that remember customer usage patterns, previous fraud attempts, and rate-sheet changes—creating a living knowledge base that improves with every transaction.</p>
+        </div>
+
+        <h2>Moving from POC to Production</h2>
+
+        <p>
+            The transition from pilot projects to production-ready systems requires more than just good models. Based on my experience implementing ETL automation and building interactive dashboards across multiple BI platforms, here are the critical success factors:
+        </p>
+
+        <ul>
+            <li><strong>Data Infrastructure First:</strong> You need solid data pipelines before adding AI. At Plivo, automating the rate-sheet ingestion process saved $200k annually—but only because we had reliable data flows.</li>
+            <li><strong>Clear Metrics for Success:</strong> Define concrete business outcomes, not just technical benchmarks. Fraud detection rates, cost savings, time saved—these are the metrics that matter.</li>
+            <li><strong>Human-in-the-Loop Design:</strong> The best systems amplify human judgment rather than replace it. When redesigning sales territories at Amex, AI provided recommendations, but human insight validated them.</li>
+            <li><strong>Governance and Oversight:</strong> With AI systems making more autonomous decisions, built-in monitoring and error-correction become non-negotiable.</li>
+        </ul>
+
+        <h2>The Reality Check: Value Realization</h2>
+
+        <p>
+            While AI adoption is accelerating, many organizations still struggle with value realization. The companies succeeding in 2026 are those that have moved from crowdsourced AI initiatives to top-down strategic programs. Senior leadership picks specific workflows where AI can deliver big payoffs, then executes with precision.
+        </p>
+
+        <p>
+            Efficiency and productivity gains are now table stakes. What separates leaders from followers is the ability to use AI for true business transformation—creating new products, reinventing processes, and achieving strategic differentiation.
+        </p>
+
+        <h2>Looking Ahead</h2>
+
+        <p>
+            As we progress through 2026, several trends will define the next phase of AI in analytics:
+        </p>
+
+        <ul>
+            <li>The emergence of multimodal AI that can process text, images, time series data, and more simultaneously</li>
+            <li>Repository intelligence that understands not just data, but the context and relationships within it</li>
+            <li>The democratization of AI agent creation, allowing business users to build their own analytical workflows</li>
+            <li>Quantum computing integration for processing massive datasets in ways classical computers cannot</li>
+        </ul>
+
+        <p>
+            The analytics professionals who thrive will be those who can bridge technical capability with business strategy. It's no longer enough to build accurate models—we must deploy systems that deliver measurable business value while maintaining governance, security, and trust.
+        </p>
+
+        <div class="highlight-box">
+            <p><strong>Final Thought:</strong> The question isn't whether your organization should adopt AI for analytics. It's whether you're building systems that amplify human judgment and deliver concrete business outcomes, or just chasing the latest technology trend.</p>
+        </div>
+
+        <a href="index.html#blog" class="back-link">← Back to Writing</a>
+    </article>
+</body>
+</html>

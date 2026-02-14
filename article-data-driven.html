@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data-Driven Decision Making - Nitesh Bansiwal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #fafaf9;
+            --bg-secondary: #f5f5f4;
+            --text-primary: #1c1917;
+            --text-secondary: #57534e;
+            --accent: #292524;
+            --border: #e7e5e4;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(250, 250, 249, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+
+        article {
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 8rem 2rem 6rem;
+        }
+
+        .article-meta {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .article-category {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: var(--bg-secondary);
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 2rem;
+            color: var(--accent);
+        }
+
+        .article-date {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 300;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .article-intro {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 400;
+            margin: 3rem 0 1.5rem;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin: 2rem 0 1rem;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+
+        .highlight-box {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-left: 3px solid var(--accent);
+        }
+
+        ul {
+            margin: 1.5rem 0;
+            padding-left: 2rem;
+        }
+
+        li {
+            margin-bottom: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 4rem;
+            padding: 1rem 2rem;
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: var(--accent);
+            color: var(--bg-primary);
+            border-color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">Nitesh Bansiwal</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="index.html#blog">Writing</a></li>
+        </ul>
+    </nav>
+
+    <article>
+        <div class="article-meta">
+            <div class="article-category">BUSINESS STRATEGY</div>
+            <div class="article-date">November 2025</div>
+        </div>
+
+        <h1>From Intuition to Insight: Building a Data-Driven Decision Culture</h1>
+
+        <p class="article-intro">
+            The gap between having data and making data-driven decisions is wider than most organizations realize. Here's what I've learned about bridging that gap across seven years in analytics.
+        </p>
+
+        <h2>The Data Paradox</h2>
+
+        <p>
+            Organizations today are drowning in data. At American Express, Plivo, and ZS Associates, I've seen terabytes of transaction data, user behavior logs, and business metrics flowing through systems daily. Yet decision-makers often still rely primarily on gut feeling and past experience.
+        </p>
+
+        <p>
+            This isn't because leaders don't value data. It's because the path from raw data to actionable insight is rarely straightforward. The real challenge isn't collecting data—it's making that data accessible, understandable, and trustworthy enough to inform high-stakes decisions.
+        </p>
+
+        <h2>The Three Pillars of Data-Driven Decision Making</h2>
+
+        <h3>1. Data You Can Trust</h3>
+
+        <p>
+            Before any analysis, you need confidence in your data quality. At Plivo, when managing tax compliance and margin reporting, a single data error could mean miscalculating tax obligations or mispricing services. We implemented comprehensive validation at every stage: source data verification, transformation logic testing, and reconciliation with external sources.
+        </p>
+
+        <p>
+            Trust also means transparency. When I presented sales territory recommendations at American Express based on regression analysis, I didn't just show the results—I documented the methodology, assumptions, and limitations. Leaders could see not just what the data suggested, but why and under what conditions.
+        </p>
+
+        <div class="highlight-box">
+            <p><strong>Key Principle:</strong> Data quality isn't just a technical issue—it's a trust issue. One unexplained discrepancy can undermine months of work building credibility.</p>
+        </div>
+
+        <h3>2. Insights That Are Actually Actionable</h3>
+
+        <p>
+            At ZS Associates, I saw many beautifully constructed analyses that went nowhere because they didn't connect to specific business decisions. We improved customer sales forecasts to within 2-5% accuracy using multivariate regression—but the real value came from structuring those forecasts around quarterly business planning cycles and inventory decisions.
+        </p>
+
+        <p>
+            Actionable insights have three characteristics:
+        </p>
+
+        <ul>
+            <li><strong>Timely:</strong> Available when decisions need to be made, not weeks later</li>
+            <li><strong>Specific:</strong> Point to concrete actions, not just general trends</li>
+            <li><strong>Contextualized:</strong> Include the business implications, not just the numbers</li>
+        </ul>
+
+        <p>
+            When we built the fraud detection system at Plivo, we didn't just flag suspicious accounts—we provided specific recommendations: block this destination, rate-limit this customer, investigate this pattern. Each alert connected directly to an action the operations team could take.
+        </p>
+
+        <h3>3. Tools That People Actually Use</h3>
+
+        <p>
+            The best analysis is worthless if it sits in a SQL database or Python notebook that only data analysts can access. This is why I invested heavily in building interactive dashboards using Tableau, Power BI, and Quicksight across my roles.
+        </p>
+
+        <p>
+            But technology alone doesn't drive adoption. At Plivo, we held training sessions for non-technical teams, created documentation with clear examples, and most importantly, we solicited feedback and iterated based on what users actually needed—not what we thought they should need.
+        </p>
+
+        <h2>Common Pitfalls and How to Avoid Them</h2>
+
+        <h3>Analysis Paralysis</h3>
+
+        <p>
+            More data doesn't automatically mean better decisions. I've seen teams delay choices for weeks gathering additional data points that ultimately didn't change the conclusion. The key is understanding diminishing returns: when will additional analysis provide material new insights versus just confirming what you already know?
+        </p>
+
+        <p>
+            When automating the rate-sheet ingestion at Plivo, we could have spent months building a perfect system. Instead, we launched a working version in weeks that handled 80% of cases, then iterated based on real-world usage. The $200k+ in annual savings started immediately rather than after a six-month development cycle.
+        </p>
+
+        <h3>Mistaking Correlation for Causation</h3>
+
+        <p>
+            This is perhaps the most dangerous trap in data analysis. Just because two metrics move together doesn't mean one causes the other. When designing sales territories at Amex, we used historical charge volumes as an input—but we didn't assume past performance would directly predict future success. We layered in market trends, competitive dynamics, and qualitative insights from sales leadership.
+        </p>
+
+        <h3>Ignoring the Human Element</h3>
+
+        <p>
+            Data should inform decisions, not make them. At ZS Associates, our automated solution reduced 70-80 hours of manual work monthly, but we didn't eliminate human oversight—we redirected that time to higher-value activities like strategic analysis and client relationship management.
+        </p>
+
+        <p>
+            The most successful implementations combine data-driven insights with domain expertise. Sales leaders at Amex knew their markets in ways data never could. Our job was to give them better information to enhance, not replace, their judgment.
+        </p>
+
+        <h2>Building a Data Culture: Practical Steps</h2>
+
+        <h3>Start with Quick Wins</h3>
+
+        <p>
+            Don't try to transform everything at once. Identify one high-impact, high-visibility decision that could benefit from better data. Demonstrate value there first. At Plivo, our fraud detection system's immediate cost savings made it easy to get buy-in for subsequent analytics initiatives.
+        </p>
+
+        <h3>Make Data Accessible, Not Just Available</h3>
+
+        <p>
+            Having data in a warehouse is not the same as having insights. Invest in tools and training that let non-technical stakeholders explore data themselves. Self-service analytics reduces bottlenecks and increases engagement.
+        </p>
+
+        <h3>Celebrate Data-Driven Wins</h3>
+
+        <p>
+            When a data-informed decision leads to success, make it visible. This reinforces the value of analytics and encourages broader adoption. At Plivo, we regularly shared stories of how fraud detection prevented losses or how automation saved time.
+        </p>
+
+        <h3>Accept Uncertainty</h3>
+
+        <p>
+            Data rarely provides absolute certainty. The goal isn't to eliminate all risk but to make better-informed bets. Being transparent about confidence levels and limitations actually builds trust—it shows you understand the constraints of your analysis.
+        </p>
+
+        <h2>The Role of Leadership</h2>
+
+        <p>
+            Data-driven culture starts at the top. When leaders consistently ask "what does the data say?" and make decisions informed by analytics, the entire organization follows suit. But leaders also need to model healthy skepticism—questioning assumptions, demanding clarity, and pushing back when conclusions don't make business sense.
+        </p>
+
+        <p>
+            At ZS Associates, working with multiple client organizations, I observed that successful data transformations always had a senior sponsor who championed analytics in every strategic discussion. It wasn't enough for the data team to do good work; leadership had to actively use and advocate for data-driven approaches.
+        </p>
+
+        <h2>Measuring Success</h2>
+
+        <p>
+            How do you know if you're becoming more data-driven? Look for these indicators:
+        </p>
+
+        <ul>
+            <li>Decision-making speed increases as people have better information</li>
+            <li>Fewer decisions get reversed because key facts were overlooked</li>
+            <li>Business cases routinely include data analysis, not just intuition</li>
+            <li>Non-technical teams actively request analytics support</li>
+            <li>Data quality issues are caught and fixed quickly because people rely on the data</li>
+        </ul>
+
+        <p>
+            At Plivo, we tracked not just the technical metrics of our systems but also adoption: how many people were using dashboards, how often analytics informed product decisions, how frequently the executive team referenced data in strategy meetings.
+        </p>
+
+        <h2>Looking Forward</h2>
+
+        <p>
+            As AI and machine learning become more sophisticated, the gap between those who can leverage data effectively and those who can't will widen. But technology alone won't determine winners—organizational culture will.
+        </p>
+
+        <p>
+            The companies that thrive will be those that combine powerful analytics capabilities with a culture that values both data and human judgment. They'll make faster decisions, allocate resources more effectively, and adapt more quickly to changing conditions.
+        </p>
+
+        <div class="highlight-box">
+            <p><strong>Final Thought:</strong> Building a data-driven organization isn't a technology project—it's a cultural transformation. It requires patient investment in tools, training, and trust. But the payoff—in terms of better decisions, faster execution, and competitive advantage—makes it one of the highest-ROI investments an organization can make.</p>
+        </div>
+
+        <a href="index.html#blog" class="back-link">← Back to Writing</a>
+    </article>
+</body>
+</html>

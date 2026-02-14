@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detecting SMS Fraud at Scale - Nitesh Bansiwal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #fafaf9;
+            --bg-secondary: #f5f5f4;
+            --text-primary: #1c1917;
+            --text-secondary: #57534e;
+            --accent: #292524;
+            --border: #e7e5e4;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(250, 250, 249, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+
+        article {
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 8rem 2rem 6rem;
+        }
+
+        .article-meta {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .article-category {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: var(--bg-secondary);
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 2rem;
+            color: var(--accent);
+        }
+
+        .article-date {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 300;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .article-intro {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 400;
+            margin: 3rem 0 1.5rem;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin: 2rem 0 1rem;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+
+        .highlight-box {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-left: 3px solid var(--accent);
+        }
+
+        .warning-box {
+            background: #fef3c7;
+            border-left: 3px solid #d97706;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        ul {
+            margin: 1.5rem 0;
+            padding-left: 2rem;
+        }
+
+        li {
+            margin-bottom: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .impact-box {
+            background: #dcfce7;
+            border-left: 3px solid #16a34a;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .impact-box strong {
+            color: #15803d;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 4rem;
+            padding: 1rem 2rem;
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: var(--accent);
+            color: var(--bg-primary);
+            border-color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">Nitesh Bansiwal</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="index.html#blog">Writing</a></li>
+        </ul>
+    </nav>
+
+    <article>
+        <div class="article-meta">
+            <div class="article-category">MACHINE LEARNING</div>
+            <div class="article-date">December 2025</div>
+        </div>
+
+        <h1>Detecting SMS Fraud at Scale: Building a $400k Solution</h1>
+
+        <p class="article-intro">
+            When fraudsters target your platform with artificial SMS pumping attacks, every minute of delay costs money. Here's how we built a real-time fraud detection system that saved Plivo nearly half a million dollars annually.
+        </p>
+
+        <h2>Understanding the Threat: SMS Pumping Attacks</h2>
+
+        <p>
+            SMS pumping, also known as artificially inflated traffic (AIT), is a sophisticated fraud scheme targeting CPaaS (Communications Platform as a Service) providers. Fraudsters exploit the SMS verification systems that businesses use for two-factor authentication and user verification.
+        </p>
+
+        <p>
+            Here's how it typically works: Bad actors gain control of phone numbers—often through compromised telecom infrastructure—and then trigger verification SMS messages en masse. They earn revenue share from the inflated SMS traffic while the platform or its customers foot the bill. These attacks can generate thousands of messages in minutes, costing companies hundreds of thousands of dollars.
+        </p>
+
+        <div class="warning-box">
+            <p><strong>The Scale of the Problem:</strong> In the CPaaS industry, SMS pumping attacks can generate fraudulent traffic that accounts for 5-15% of total SMS volume during an active attack, with costs reaching tens of thousands of dollars per day for mid-sized platforms.</p>
+        </div>
+
+        <h2>The Business Challenge</h2>
+
+        <p>
+            At Plivo, we noticed unusual traffic patterns that didn't match legitimate user behavior. Some customer accounts were generating massive spikes in SMS verification requests to specific phone number ranges. Our customers were being billed for this fraudulent traffic, leading to disputes, chargebacks, and potential churn.
+        </p>
+
+        <p>
+            The traditional approach—manual review and post-facto refunds—wasn't sustainable. We needed a system that could:
+        </p>
+
+        <ul>
+            <li>Detect fraudulent patterns in real-time, not hours or days later</li>
+            <li>Automatically block suspicious traffic before it accumulated significant costs</li>
+            <li>Alert customers immediately so they could secure their systems</li>
+            <li>Minimize false positives to avoid blocking legitimate traffic</li>
+            <li>Adapt to evolving fraud tactics without constant manual tuning</li>
+        </ul>
+
+        <h2>Building the Detection System</h2>
+
+        <h3>Phase 1: Pattern Recognition</h3>
+
+        <p>
+            The first step was understanding what fraudulent traffic looks like. We analyzed months of historical data, including confirmed fraud cases and legitimate usage patterns. Several red flags emerged:
+        </p>
+
+        <ul>
+            <li><strong>Velocity anomalies:</strong> Sudden spikes in SMS volume from a single customer account</li>
+            <li><strong>Geographic clustering:</strong> High volume of messages to phone numbers in specific countries or regions not typical for that customer</li>
+            <li><strong>Number range concentration:</strong> Multiple messages to sequential or closely-related phone numbers</li>
+            <li><strong>Timing patterns:</strong> Bursts of activity during odd hours or concentrated in short time windows</li>
+            <li><strong>Delivery patterns:</strong> Unusually high delivery success rates to typically low-quality routes</li>
+        </ul>
+
+        <h3>Phase 2: Feature Engineering</h3>
+
+        <p>
+            Converting raw data into meaningful signals required careful feature engineering. We developed time-windowed metrics that captured both absolute numbers and relative changes:
+        </p>
+
+        <ul>
+            <li>Rolling averages of message volume over 5, 15, and 60-minute windows</li>
+            <li>Standard deviation from customer's historical baseline</li>
+            <li>Ratio of unique destination numbers to total messages</li>
+            <li>Geographic diversity scores based on country codes</li>
+            <li>Cost velocity—rate of spend increase over time</li>
+        </ul>
+
+        <p>
+            The key was creating features that would remain relevant as fraud tactics evolved. Rather than hardcoding specific number ranges or countries (which fraudsters quickly adapt to), we focused on behavioral patterns and statistical anomalies.
+        </p>
+
+        <h3>Phase 3: Model Development</h3>
+
+        <p>
+            For the initial version, we used a combination of rule-based thresholds and machine learning models. The rule-based component handled obvious cases—if a customer suddenly sends 10,000 messages in 5 minutes when their average is 100 per hour, that's clearly anomalous.
+        </p>
+
+        <p>
+            The ML component used regression analysis to predict expected traffic volume based on customer history, time of day, day of week, and other contextual factors. Traffic significantly exceeding predictions triggered alerts for human review.
+        </p>
+
+        <div class="highlight-box">
+            <p><strong>Why Hybrid Approach?</strong> Pure ML models can be opaque and hard to explain to customers. Combining clear rules with statistical models gave us the best of both worlds: fast detection of obvious fraud, with sophisticated analysis of edge cases.</p>
+        </div>
+
+        <h3>Phase 4: Real-Time Implementation</h3>
+
+        <p>
+            Detection is only useful if it's fast enough to prevent damage. We built a streaming data pipeline that processed every SMS request in near-real-time:
+        </p>
+
+        <ul>
+            <li>Message metadata flows into our analysis pipeline within seconds of the API call</li>
+            <li>Features are computed using pre-aggregated metrics stored in fast-access databases</li>
+            <li>Rule evaluation and model scoring happen in milliseconds</li>
+            <li>High-risk traffic triggers immediate alerts and optional automatic blocking</li>
+        </ul>
+
+        <p>
+            The entire process—from SMS request to alert—typically completed in under 2 seconds. This meant we could stop attacks within minutes rather than discovering them hours later during manual reviews.
+        </p>
+
+        <h2>The Alert and Response System</h2>
+
+        <p>
+            Detecting fraud is half the battle. The other half is taking action quickly. We implemented a three-tier response system:
+        </p>
+
+        <h3>Tier 1: Customer Alerts</h3>
+        <p>
+            When suspicious activity is detected, the system immediately sends alerts to the customer via email, SMS, and dashboard notifications. The alert includes details about what triggered it, the potential cost impact, and recommended actions.
+        </p>
+
+        <h3>Tier 2: Rate Limiting</h3>
+        <p>
+            For high-confidence fraud detections, we automatically apply rate limits to slow down the attack while allowing legitimate traffic to continue. This gives customers time to respond without completely disrupting their service.
+        </p>
+
+        <h3>Tier 3: Automatic Blocking</h3>
+        <p>
+            In extreme cases—verified fraud patterns or customer-configured rules—we automatically block the suspicious traffic entirely. Customers can whitelist specific destinations or patterns to prevent false positives.
+        </p>
+
+        <div class="impact-box">
+            <p><strong>Business Impact:</strong> This fraud detection system saved Plivo $400,000-$450,000 annually by preventing fraudulent charges, reducing customer disputes, and minimizing revenue loss from chargebacks. More importantly, it protected our customers' budgets and maintained trust in our platform.</p>
+        </div>
+
+        <h2>Lessons Learned</h2>
+
+        <h3>1. Balance Precision and Recall</h3>
+        <p>
+            In fraud detection, false positives (blocking legitimate traffic) can be as damaging as false negatives (missing fraud). We tuned our thresholds conservatively at first, prioritizing customer alerts over automatic blocking until we had confidence in the system's accuracy.
+        </p>
+
+        <h3>2. Fraud Evolves—Your System Must Too</h3>
+        <p>
+            Within months of launching our fraud detection system, we observed attackers adjusting their tactics. They slowed down their attack rate, diversified across phone numbers, and tried to mimic legitimate patterns. Our feature-based approach helped, but we needed continuous monitoring and model updates.
+        </p>
+
+        <h3>3. Explainability Matters</h3>
+        <p>
+            When we blocked or flagged traffic, customers needed to understand why. We built detailed dashboards showing which patterns triggered alerts and historical trends. This transparency built trust and helped customers improve their own security practices.
+        </p>
+
+        <h3>4. Start with Quick Wins</h3>
+        <p>
+            We didn't wait for a perfect ML model. The initial rule-based system caught 70-80% of fraud cases and provided immediate value. We iterated from there, adding sophistication as we learned more about attack patterns.
+        </p>
+
+        <h2>Beyond Detection: Prevention</h2>
+
+        <p>
+            The fraud detection system was reactive by nature—it caught attacks in progress. To truly solve the problem, we also worked with customers on prevention:
+        </p>
+
+        <ul>
+            <li>Implementing CAPTCHA and rate limiting on their applications</li>
+            <li>Using more secure API authentication methods</li>
+            <li>Setting up spending limits and alerts at the account level</li>
+            <li>Choosing SMS routes with built-in fraud protection</li>
+        </ul>
+
+        <p>
+            The combination of prevention, detection, and rapid response created a comprehensive fraud management strategy that protected both Plivo and our customers.
+        </p>
+
+        <h2>Looking Forward</h2>
+
+        <p>
+            As fraud becomes more sophisticated, detection systems must evolve. I see several trends shaping the future:
+        </p>
+
+        <ul>
+            <li><strong>AI-powered fraud:</strong> Attackers will use AI to generate more convincing traffic patterns</li>
+            <li><strong>Cross-platform detection:</strong> Fraudsters target multiple channels; detection must span voice, SMS, and data</li>
+            <li><strong>Collaborative defense:</strong> Platforms sharing fraud intelligence can catch attacks faster</li>
+            <li><strong>Predictive analytics:</strong> Moving from detecting active attacks to predicting vulnerable accounts before they're hit</li>
+        </ul>
+
+        <div class="highlight-box">
+            <p><strong>Key Takeaway:</strong> Building effective fraud detection isn't just about sophisticated algorithms—it's about understanding the business impact, responding quickly, and continuously adapting to new threats. The best system is one that balances automation with human oversight and provides clear value to both the platform and its customers.</p>
+        </div>
+
+        <a href="index.html#blog" class="back-link">← Back to Writing</a>
+    </article>
+</body>
+</html>
